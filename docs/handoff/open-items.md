@@ -58,30 +58,41 @@ misrepresenting it can mean account suspension.
 
 **Waiting on:** the owner. Nothing technical blocks it.
 
-## 4. `eas.json` has a stale Play service-account path on the trunk
+## 4. `eas.json` Play service-account path — changed, still unverified
 
-The trunk has:
+**Changed 2026-12-04** to PR #1's value:
 
 ```
-"serviceAccountKeyPath": "../Workout/prforgd/google-service-account.json"
+"serviceAccountKeyPath": "../prforgd/prforgd/google-service-account.json"
 ```
 
-PR #1 changed this to `../prforgd/prforgd/google-service-account.json` back in August after a
-local folder reorg, and that fix never reached the trunk. One of the two is wrong, and the
-trunk's is the one that has not been exercised — **`eas submit -p android` will likely fail**
-until it is corrected.
+The trunk had `../Workout/prforgd/...`, written 2026-07-13 and never touched since. PR #1
+changed it on 2026-08-25 after a local folder reorg, and that fix had never reached the trunk,
+so PR #1's value is the newer evidence by six weeks.
 
-Neither path can be checked from a cloud session; the file is on the owner's machine.
+**Still unverified.** The file lives on the owner's machine and no cloud session can see it, and
+the reorg was in August — the folder may have moved again. Relative to the repo at
+`C:\Code\personal\speed-limit`, the new value resolves to
+`C:\Code\personal\prforgd\prforgd\google-service-account.json`. Confirm with:
 
-**Waiting on:** the owner to confirm the real path. Then it is a one-line change.
+```powershell
+Test-Path C:\Code\personal\prforgd\prforgd\google-service-account.json
+```
 
-## 5. Two Android Auto plugins doing the same job
+If that is `False`, find the real file and correct `eas.json`. The failure mode is loud —
+`eas submit -p android` stops with a missing-file error — so this cannot silently do the wrong
+thing.
 
-`plugins/withoutAndroidAuto.js` (trunk, Oct) and `plugins/withRemoveAndroidAuto.js` (PR #1,
-Aug). Only one should survive. PR #1's has the stronger verification story (real Gradle merge);
-the trunk's also strips `RECORD_AUDIO` and has the fuller commentary.
+## 5. ~~Two Android Auto plugins doing the same job~~ — RESOLVED 2026-12-04
 
-Decide, keep one, and close or rebase PR #1 accordingly.
+`plugins/withoutAndroidAuto.js` (trunk) is the one that survives. PR #1's
+`withRemoveAndroidAuto.js` was never merged and PR #1 is now closed, so there is only one
+plugin. The trunk's version also strips `RECORD_AUDIO`, which PR #1's did too.
+
+**What was lost by closing PR #1:** its author had verified the real Gradle
+`processReleaseManifest` merge and found zero Auto entries. The trunk's plugin has only ever
+been checked through `expo prebuild`, which does not run the manifest merger. That verification
+step is still outstanding and is listed under item 2.
 
 ## 6. Verify the North Carolina statutory defaults before anyone else runs this
 

@@ -60,24 +60,27 @@ on unfinished code — see `test-plan.md`.
 The last thing attempted was `eas build -p android --profile production` on the owner's machine
 on 2026-11-13. **Its outcome is unknown to these docs** — see `open-items.md`.
 
-## Open pull requests
+## Pull requests
 
-Both are from August, both target `master`, both have sat untouched.
+### PR #3 — handoff notes → `feat/carplay-live-activity` (2026-12-04) — **MERGED**
+Added `NOTES.md` and `docs/handoff/`, the rule that every PR updates them, and `/save`.
 
-### PR #1 — `fix/android-auto-rejection` → `master` (opened 2026-08-25)
+### PR #1 — `fix/android-auto-rejection` → `master` — **CLOSED 2026-12-04, not merged**
 "Fix Android Auto rejection: strip phantom CarAppService from APK"
 
-Does the same job as `plugins/withoutAndroidAuto.js` on the trunk, but:
+Closed because the trunk already solves the same problem. Its one piece of unique value — the
+`eas.json` service-account path — was carried across first (`open-items.md` item 4). For the
+record, what it contained:
 - the plugin is named **`withRemoveAndroidAuto.js`**, so merging it would leave two plugins
   doing one job;
 - its author **verified the real Gradle `processReleaseManifest` merge** and reported zero Auto
   entries, which the trunk's version has never had done to it;
 - it says build **versionCode 10** was produced and submitted to Play production — yet the
   listing is still rolled back, so either that submission failed or it was never rolled out;
-- it also fixes `eas.json`'s stale Play `serviceAccountKeyPath`. **The trunk does not have that
-  fix** — see `open-items.md`, this is a live trap.
+- it also fixed `eas.json`'s stale Play `serviceAccountKeyPath` — **now carried onto the trunk**
+  (2026-12-04).
 
-### PR #2 — `feat/carplay-grid-display` → `master` (opened 2026-08-25, last touched 2026-09-16)
+### PR #2 — `feat/carplay-grid-display` → `master` — still open (2026-08-25, last touched 2026-09-16)
 "CarPlay: show speed-limit sign tile via Grid template"
 
 The Grid-template approach, superseded by the Live Activity. Its useful parts (the

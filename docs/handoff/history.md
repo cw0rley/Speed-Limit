@@ -102,3 +102,7 @@ Around this period the HERE bill lands: **~$1,000**, 420,787 transactions betwee
 ## 2026-12
 
 - **12-04** This handoff written.
+- **12-04** PR #1 **closed** without merging, four months after it was opened. The trunk already
+  solves the Android Auto rejection its own way. Its one unique contribution, the `eas.json`
+  Play service-account path, was carried onto the trunk first — still unverified, because the
+  key file only exists on the owner's machine.
