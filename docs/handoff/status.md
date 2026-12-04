@@ -62,6 +62,9 @@ on 2026-11-13. **Its outcome is unknown to these docs** — see `open-items.md`.
 
 ## Pull requests
 
+**None are open.** Both August PRs were closed unmerged on 2026-12-04 after checking what each
+one held that the trunk did not.
+
 ### PR #3 — handoff notes → `feat/carplay-live-activity` (2026-12-04) — **MERGED**
 Added `NOTES.md` and `docs/handoff/`, the rule that every PR updates them, and `/save`.
 
@@ -80,12 +83,13 @@ record, what it contained:
 - it also fixed `eas.json`'s stale Play `serviceAccountKeyPath` — **now carried onto the trunk**
   (2026-12-04).
 
-### PR #2 — `feat/carplay-grid-display` → `master` — still open (2026-08-25, last touched 2026-09-16)
+### PR #2 — `feat/carplay-grid-display` → `master` — **CLOSED 2026-12-04, not merged**
 "CarPlay: show speed-limit sign tile via Grid template"
 
-The Grid-template approach, superseded by the Live Activity. Its useful parts (the
-`carplay-signs/` PNGs and `generate-signs.js`) are already on the trunk. **Probably should be
-closed**, but that is the owner's call.
+The Grid-template approach, superseded by the Live Activity after Apple refused the Navigation
+entitlement. Closed after checking that **every file it touched already exists on the trunk**,
+and that its reusable parts — the 27 `carplay-signs/` PNGs, `generate-signs.js` and
+`signAssets.js` — are byte-identical there. Nothing was lost. The branch is kept for history.
 
 ## Test and build state
 
