@@ -14,6 +14,13 @@ Play Store; also targets **CarPlay** (full-screen custom sign) on iOS.
 > **Orient here first.** This file is the source of truth for how the app is wired. The root
 > `README.md` is the short user-facing version (rewritten 2026-09-26 to match).
 
+> **Handoff notes.** `NOTES.md` and `docs/handoff/` carry what this file does not: who is
+> involved, what has been decided and why, what is shipped, what is left and what is blocked.
+> Read `NOTES.md` first in a new session.
+>
+> **Every pull request must include an update to NOTES.md and docs/handoff/ covering what
+> changed, what's left, and any decisions.** The `/save` slash command does this.
+
 ## Stack (current)
 
 - **Expo SDK 54** (`package.json` → `expo: ~54.0.0`) — new architecture enabled.
