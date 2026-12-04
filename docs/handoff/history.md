@@ -26,7 +26,7 @@ The app is live on both stores. HERE Technologies supplies speed limits.
 - **08-25** **PR #1** opened: strip the phantom CarAppService. Author verifies the real Gradle
   merge and submits versionCode 10 to Play production. *Still open.*
 - **08-25** `3fbd362` Speed-limit sign graphic in CarPlay via Grid template; version → 1.1.4.
-- **08-25** **PR #2** opened for the Grid-template CarPlay display. *Still open.*
+- **08-25** **PR #2** opened for the Grid-template CarPlay display. Closed unmerged 2026-12-04.
 - **08-26** `e4e4bab` Switch CarPlay to MapTemplate for a full-screen custom sign.
 
 Around this period the HERE bill lands: **~$1,000**, 420,787 transactions between 2 June and
@@ -102,6 +102,10 @@ Around this period the HERE bill lands: **~$1,000**, 420,787 transactions betwee
 ## 2026-12
 
 - **12-04** This handoff written.
+- **12-04** PR #2 **closed** without merging. The Grid-template CarPlay approach died when
+  Apple refused the Navigation entitlement in September; every file it touched already exists on
+  the trunk, and its reusable parts — the 27 sign PNGs, `generate-signs.js` and `signAssets.js`
+  — are byte-identical there. **No pull requests remain open.**
 - **12-04** PR #1 **closed** without merging, four months after it was opened. The trunk already
   solves the Android Auto rejection its own way. Its one unique contribution, the `eas.json`
   Play service-account path, was carried onto the trunk first — still unverified, because the

@@ -24,8 +24,8 @@ more detailed than this file and is kept current._
 | `master` | **The default branch, and 46 commits behind.** Last real commit 2026-08-05. Effectively abandoned. |
 | `feat/carplay-live-activity` | **The real trunk.** All v2 work lives here. Work from here. |
 | `feat/carplay-live-activity-w9qa7a` | A mirror of the above, kept in sync commit-for-commit. An artifact of how sessions were set up; not a separate line of work. |
-| `feat/carplay-grid-display` | Open PR #2. Superseded approach, see `status.md`. |
-| `fix/android-auto-rejection` | Open PR #1. Overlaps work already on the trunk, see `status.md`. |
+| `feat/carplay-grid-display` | PR #2, **closed unmerged 2026-12-04**. Superseded approach; its reusable parts are on the trunk. Branch kept for history. |
+| `fix/android-auto-rejection` | PR #1, **closed unmerged 2026-12-04**. Its one unique fix was carried onto the trunk first. Branch kept for history. |
 
 **There is no `main` branch.** If an instruction says "merge to main", it means `master` — and
 read `open-items.md` first, because merging the trunk into `master` is an unresolved question.
@@ -101,7 +101,8 @@ Be honest about this, because the repo looks more formal than it is:
   (47 tests, Node's built-in runner, no dependencies) and it was green.
 - **There is no second reviewer.** The owner is the only human on the project.
 - In practice almost all work has been **committed straight to `feat/carplay-live-activity`**
-  and pushed. The two open PRs date from August and have sat unreviewed since.
+  and pushed. Two PRs opened in August sat unreviewed for four months and were closed unmerged
+  on 2026-12-04; **there are no open pull requests.**
 - Pushes go to both `feat/carplay-live-activity` and `feat/carplay-live-activity-w9qa7a` to keep
   them identical.
 
