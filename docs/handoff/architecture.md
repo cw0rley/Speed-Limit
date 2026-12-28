@@ -1,6 +1,6 @@
 # Architecture, environments and process
 
-_Last updated 2026-12-04. For how the lookup engine works internally, read `/CLAUDE.md` — it is
+_Last updated 2026-12-28. For how the lookup engine works internally, read `/CLAUDE.md` — it is
 more detailed than this file and is kept current._
 
 ## Stack
@@ -21,7 +21,7 @@ more detailed than this file and is kept current._
 
 | Branch | State |
 |---|---|
-| `master` | **The default branch, and 46 commits behind.** Last real commit 2026-08-05. Effectively abandoned. |
+| `master` | **The default branch, and 49 commits behind.** Last real commit 2026-08-05. Effectively abandoned. |
 | `feat/carplay-live-activity` | **The real trunk.** All v2 work lives here. Work from here. |
 | `feat/carplay-live-activity-w9qa7a` | A mirror of the above, kept in sync commit-for-commit. An artifact of how sessions were set up; not a separate line of work. |
 | `feat/carplay-grid-display` | PR #2, **closed unmerged 2026-12-04**. Superseded approach; its reusable parts are on the trunk. Branch kept for history. |
