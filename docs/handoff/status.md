@@ -1,12 +1,12 @@
 # Status
 
-_Last updated 2026-12-04._
+_Last updated 2026-12-28._
 
 ## The one-paragraph version
 
 Four months of work — the whole OSM lookup engine, the CarPlay Live Activity, the subscription
 system, the Android Auto policy fix, the coverage levers — sits **unmerged on
-`feat/carplay-live-activity`**. `master` is 46 commits behind and has not moved since
+`feat/carplay-live-activity`**. `master` is 49 commits behind and has not moved since
 2026-08-05. Nothing from that work has reached either store. The iOS side is on TestFlight and
 still has an open bug; the Play listing has been rolled back since 2026-08-20.
 

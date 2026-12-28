@@ -1,6 +1,6 @@
 # Open items and blockers
 
-_Last updated 2026-12-04. Roughly in priority order._
+_Last updated 2026-12-28. Roughly in priority order._
 
 ## 1. The limit still goes blank for long stretches — BLOCKING everything
 
@@ -112,11 +112,11 @@ one mention. A user in Italy noticed and asked about it (item 9). Wrong, and vis
 
 ## 8. Decide what happens to `master`
 
-`master` is 46 commits behind and is the repository's default branch. Everything real is on
+`master` is 49 commits behind and is the repository's default branch. Everything real is on
 `feat/carplay-live-activity`. Options: merge the trunk into `master`, make the trunk the default
 branch, or leave it.
 
-Deliberately **not** done as part of this handoff — merging 46 commits of unreviewed work into
+Deliberately **not** done as part of this handoff — merging 49 commits of unreviewed work into
 the default branch is a decision, not a chore.
 
 **Waiting on:** the owner.
@@ -155,7 +155,9 @@ a paid lookup would, and the first is the thing `decisions.md` explains we refus
   1 Hz, battery cost, and whether App Review accepts the background-location justification.
 - Android has no drive mode at all (it would need a foreground service plus
   `ACCESS_BACKGROUND_LOCATION`).
-- The old HERE account should have its key revoked and its card removed.
+- The old HERE account should have its key revoked and its card removed. The key is still readable
+  in `App.js` and `CLAUDE.md` on `master` and in git history, and the repository is public, so
+  revoking it is the only real fix.
 - No trip history, no speed smoothing — both nice-to-have, neither blocking.
 
 ## Not blocking any more

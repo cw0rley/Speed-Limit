@@ -1,6 +1,6 @@
 # History
 
-_Last updated 2026-12-04. Dates come from commits, pull requests and vendor email._
+_Last updated 2026-12-28. Dates come from commits, pull requests and vendor email._
 
 ## 2026-06 — before the trouble
 
@@ -110,3 +110,5 @@ Around this period the HERE bill lands: **~$1,000**, 420,787 transactions betwee
   solves the Android Auto rejection its own way. Its one unique contribution, the `eas.json`
   Play service-account path, was carried onto the trunk first — still unverified, because the
   key file only exists on the owner's machine.
+- **12-28** Handoff for a move to a new Claude account. No code changes; `NOTES.md` now carries
+  what's done, what's left, who is being waited on, and how to start in the new account.
