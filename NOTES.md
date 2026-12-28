@@ -54,8 +54,10 @@ then; it was **not** rechecked on 2026-12-28. Detail is in `docs/handoff/open-it
 | Owner | Reply to the user in Italy (since 2026-09-14), if not already done. |
 | TomTom | Sales inquiry sent 2026-09-28, no reply recorded. Not blocking: store builds never call TomTom. |
 
-**Scheduled tasks:** none. No Claude scheduled task, GitHub Action or Worker cron runs for this
-project, so there is nothing to recreate.
+**Scheduled tasks:** no Claude scheduled task or GitHub Action runs for this project, so there is
+nothing to recreate. The one scheduled job is the Cloudflare Worker's own daily cron, 03:17 UTC
+(`proxy/wrangler.toml`). It runs in Cloudflare, so the account move does not affect it. Whether
+the deployed Worker matches this config was not checked.
 
 ## Starting in a new Claude account
 
